@@ -1,0 +1,53 @@
+# 1. Display current directory
+pwd
+
+# 2. List files
+ls
+
+# 3. Create directory
+mkdir LinuxLab
+
+# 4. Enter directory
+cd LinuxLab
+
+# 5. Create files
+touch file1.txt file2.txt
+
+# 6. Write text into file
+echo "Welcome to Linux Lab" > file1.txt
+
+# 7. Display file contents
+cat file1.txt
+
+# 8. Copy file
+cp file1.txt file3.txt
+
+# 9. Rename file
+mv file3.txt newfile.txt
+
+# 10. List files
+ls
+
+# 11. Display file using more
+more newfile.txt
+
+# 12. Display first lines
+head newfile.txt
+
+# 13. Display last lines
+tail newfile.txt
+
+# 14. Create another directory
+mkdir Test
+
+# 15. Remove empty directory
+rmdir Test
+
+# 16. Remove file
+rm file2.txt
+
+# 17. Return to parent directory
+cd ..
+
+# 18. Display manual
+man ls
