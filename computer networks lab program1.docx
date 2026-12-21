@@ -1,0 +1,8 @@
+1. ipconfig
+2. ipconfig /all
+3. ping 127.0.0.1
+4. ping 192.168.1.1
+5. ping 8.8.8.8
+6. nslookup google.com
+7. tracert google.com
+8. getmac
