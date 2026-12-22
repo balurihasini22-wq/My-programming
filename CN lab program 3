@@ -1,0 +1,51 @@
+# UDP SERVER AND CLIENT PROGRAM
+
+import socket
+
+# UDP SERVER
+server_socket = socket.socket(
+    socket.AF_INET,
+    socket.SOCK_DGRAM
+)
+
+server_address = ('127.0.0.1', 12345)
+
+server_socket.bind(server_address)
+
+print("UDP Server is running...")
+print("Waiting for client messages...")
+
+while True:
+    message, client_address = server_socket.recvfrom(1024)
+
+    print("Client:", message.decode())
+    print("Client Address:", client_address)
+
+    response = "Message received by UDP Server"
+    server_socket.sendto(response.encode(), client_address)
+
+
+# UDP CLIENT
+import socket
+
+client_socket = socket.socket(
+    socket.AF_INET,
+    socket.SOCK_DGRAM
+)
+
+server_address = ('127.0.0.1', 12345)
+
+print("UDP Client Started")
+
+while True:
+    message = input("Enter message (exit to quit): ")
+
+    if message.lower() == "exit":
+        break
+
+    client_socket.sendto(message.encode(), server_address)
+
+    response, server = client_socket.recvfrom(1024)
+    print("Server Response:", response.decode())
+
+client_socket.close()
