@@ -1,0 +1,140 @@
+# TCP_server.py
+# Roll No: 25MV... 
+import socket
+import os
+import struct
+
+HOST = "0.0.0.0"  # Listen on all network interfaces
+PORT = 10062
+SAVE_DIR = "received_files"
+
+os.makedirs(SAVE_DIR, exist_ok=True)
+
+
+def receive_exact(conn, size):
+    """Receive exactly size bytes or raise an error if connection ends."""
+    data = bytearray()
+    while len(data) < size:
+        chunk = conn.recv(min(4096, size - len(data)))
+        if not chunk:
+            raise ConnectionError(
+                "Client disconnected before transfer completed"
+            )
+        data.extend(chunk)
+    return bytes(data)
+
+
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.bind((HOST, PORT))
+server.listen(5)
+
+print("Roll No: 25MV...")
+print(f"TCP File Server listening on port {PORT}...")
+
+try:
+    while True:
+        conn, address = server.accept()
+        print("Connected by:", address)
+
+        try:
+            with conn:
+                # Read 2-byte filename length
+                name_length = struct.unpack(
+                    "!H", receive_exact(conn, 2)
+                )[0]
+
+                if name_length == 0:
+                    raise ValueError("Invalid filename")
+
+                filename = receive_exact(
+                    conn, name_length
+                ).decode("utf-8")
+
+                filename = os.path.basename(filename)
+
+                # Read 8-byte file size
+                file_size = struct.unpack(
+                    "!Q", receive_exact(conn, 8)
+                )[0]
+
+                save_path = os.path.join(SAVE_DIR, filename)
+                remaining = file_size
+
+                with open(save_path, "wb") as file:
+                    while remaining > 0:
+                        chunk = conn.recv(min(4096, remaining))
+
+                        if not chunk:
+                            raise ConnectionError(
+                                "Incomplete file received"
+                            )
+
+                        file.write(chunk)
+                        remaining -= len(chunk)
+
+                print(
+                    f"Received {filename} ({file_size} bytes)"
+                )
+                conn.sendall(b"File received successfully")
+
+        except Exception as error:
+            print("Transfer error:", error)
+
+except KeyboardInterrupt:
+    print("\nServer stopped.")
+
+finally:
+    server.close()
+    # TCP_client.py
+# Roll No: 25MV...
+import socket
+import os
+import struct
+
+SERVER_ADDR = "127.0.0.1"  # Change to server computer's IPv4 address
+SERVER_PORT = 10062
+
+print("TCP File Client")
+
+file_path = input(
+    "Enter the file path of the file to send: "
+).strip()
+
+if not os.path.isfile(file_path):
+    print("File not found!")
+    raise SystemExit
+
+filename = os.path.basename(file_path)
+name_bytes = filename.encode("utf-8")
+
+if len(name_bytes) > 65535:
+    print("Filename is too long.")
+    raise SystemExit
+
+file_size = os.path.getsize(file_path)
+
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as client:
+    client.connect((SERVER_ADDR, SERVER_PORT))
+    print("Connected to TCP server.")
+
+    # Send filename length, filename and file size
+    client.sendall(struct.pack("!H", len(name_bytes)))
+    client.sendall(name_bytes)
+    client.sendall(struct.pack("!Q", file_size))
+
+    # Send file contents in blocks
+    with open(file_path, "rb") as file:
+        while True:
+            chunk = file.read(4096)
+
+            if not chunk:
+                break
+
+            client.sendall(chunk)
+
+    # Receive server confirmation
+    response = client.recv(1024).decode("utf-8")
+    print("Server:", response)
+
+print("File transfer completed.")
