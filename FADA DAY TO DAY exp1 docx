@@ -1,0 +1,85 @@
+import csv
+import json
+import requests
+
+# Function to calculate grade
+def calculate_grade(total):
+    percentage = total / 3
+
+    if percentage >= 90:
+        return "A+"
+    elif percentage >= 80:
+        return "A"
+    elif percentage >= 70:
+        return "B"
+    elif percentage >= 60:
+        return "C"
+    else:
+        return "D"
+
+
+# Function to fetch API data
+def fetch_api_data():
+    try:
+        url = "https://jsonplaceholder.typicode.com/users/1"
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+        return response.json()
+
+    except requests.RequestException:
+        print("API unavailable. Using sample JSON data.")
+        with open("supplementary_data.json", "r") as file:
+            return json.load(file)
+
+
+# Function to read student CSV
+def read_students(filename):
+    students = []
+
+    with open(filename, "r") as file:
+        reader = csv.DictReader(file)
+
+        for row in reader:
+            marks = [
+                int(row["Python"]),
+                int(row["Maths"]),
+                int(row["Science"])
+            ]
+
+            total = sum(marks)
+
+            student = {
+                "Roll_No": row["Roll_No"],
+                "Name": row["Name"],
+                "Marks": marks,
+                "Total": total,
+                "Grade": calculate_grade(total)
+            }
+
+            students.append(student)
+
+    return students
+
+
+# Main program
+students = read_students("student_records.csv")
+api_data = fetch_api_data()
+
+result = {
+    "Students": students,
+    "Supplementary_API_Data": api_data
+}
+
+# Save combined result into JSON
+with open("student_results.json", "w") as file:
+    json.dump(result, file, indent=4)
+
+print("\nSTUDENT RESULTS")
+
+for student in students:
+    print(student["Name"], "-", student["Total"],
+          "-", student["Grade"])
+
+print("\nAPI Data fetched successfully!")
+
+print("Combined results saved to student_results.json")
