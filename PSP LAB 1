@@ -1,0 +1,59 @@
+# Calculator Program
+num1 = float(input("Enter first number: "))
+operator = input("Enter operator (+, -, *, /): ")
+num2 = float(input("Enter second number: "))
+
+if operator == "+":
+    result = num1 + num2
+elif operator == "-":
+    result = num1 - num2
+elif operator == "*":
+    result = num1 * num2
+elif operator == "/":
+    if num2 != 0:
+        result = num1 / num2
+    else:
+        result = "Error! Division by zero"
+else:
+    result = "Invalid operator"
+
+print("Result:", result)
+
+
+# Grade Classifier (if-elif-else)
+marks = int(input("Enter your marks: "))
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:
+    print("Grade B")
+elif marks >= 50:
+    print("Grade C")
+else:
+    print("Grade F")
+
+
+# Even or Odd Checker
+num = int(input("Enter a number: "))
+
+if num % 2 == 0:
+    print("Even number")
+else:
+    print("Odd number")
+
+
+# Multiplication Table Program
+num = int(input("Enter a number: "))
+
+for i in range(1, 11):
+    print(num, "x", i, "=", num * i)
+
+
+# Sum of N Numbers
+n = int(input("Enter how many numbers: "))
+total = 0
+
+for i in range(1, n + 1):
+    total = total + i
+
+print("Sum =", total)
