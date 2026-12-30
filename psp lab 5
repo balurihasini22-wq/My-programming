@@ -1,0 +1,42 @@
+# EXPERIMENT: 1
+# Factorial of a Given Number
+
+n = int(input("Enter a number: "))
+fact = 1
+
+for i in range(1, n + 1):
+    fact = fact * i
+
+print("Factorial =", fact)
+
+# EXPERIMENT: 2
+# Fibonacci Series
+
+n = int(input("Enter number of terms: "))
+
+a = 0
+b = 1
+
+for i in range(n):
+    print(a, end=" ")
+    c = a + b
+    a = b
+    b = c
+
+print()
+
+# EXPERIMENT: 3
+# power sum of digits
+
+n = int(input("Enter a number: "))
+p = int(input("Enter power: "))
+
+temp = n
+total = 0
+
+while n > 0:
+    digit = n % 10
+    total = total + digit ** p
+    n = n // 10
+
+print("Power sum of digits =", total)
