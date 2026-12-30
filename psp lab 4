@@ -1,0 +1,76 @@
+# LAB: 4
+# EXPERIMENT: 1
+# right angle star pattern
+
+n = int(input("Enter rows: "))
+
+for i in range(1, n + 1):
+    for j in range(i):
+        print("*", end=" ")
+    print()
+
+# EXPERIMENT: 2
+# Inverted Star Pattern
+
+n = int(input("Enter rows: "))
+
+for i in range(n, 0, -1):
+    for j in range(i):
+        print("*", end=" ")
+    print()
+
+# EXPERIMENT: 3
+#Pyramid Star Pattern
+
+n = int(input("Enter rows: "))
+
+for i in range(1, n + 1):
+    for j in range(n - i):
+        print(" ", end="")
+    for j in range(2 * i - 1):
+        print("*", end="")
+    print()
+
+# EXPERIMENT: 4
+#Right Angle Number Pattern
+
+n = int(input("Enter rows: "))
+
+for i in range(1, n + 1):
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()
+
+# EXPERIMENT: 5
+#Inverted Number Pattern
+
+n = int(input("Enter rows: "))
+
+for i in range(n, 0, -1):
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()
+
+# EXPERIMENT: 6
+#Pyramid Number Pattern
+
+n = int(input("Enter rows: "))
+
+for i in range(1, n + 1):
+    for j in range(n - i):
+        print(" ", end="")
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()
+
+# EXPERIMENT: 7
+#Floyd's Triangle
+
+n = int(input("Enter rows: "))
+num = 1
+
+for i in range(1, n + 1):
+    for j in range(i):
+        print(num, end=" ")
+        num = num + 1
+    print()
