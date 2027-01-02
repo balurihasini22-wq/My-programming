@@ -1,0 +1,43 @@
+class BankAccount {
+    private double balance;
+
+    BankAccount(double balance) {
+        if (balance >= 0) {
+            this.balance = balance;
+        } else {
+            this.balance = 0;
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double balance) {
+        if (balance >= 0) {
+            this.balance = balance;
+        } else {
+            System.out.println("Invalid balance!");
+        }
+    }
+}
+
+class main {
+    public static void main(String[] args) {
+
+        BankAccount b = new BankAccount(4000);
+        System.out.println("Initial Balance: " + b.getBalance());
+
+        b.setBalance(3000);
+        System.out.println("Update Balance: " + b.getBalance());
+
+        b.setBalance(-1000);
+        System.out.println("Balance: " + b.getBalance());
+
+        b.setBalance(0);
+        System.out.println("Final Balance: " + b.getBalance());
+
+        //direct access
+        // b.balance = -500;
+    }
+}
