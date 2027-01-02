@@ -1,0 +1,28 @@
+class laptop {
+    String brand;
+    String color;
+    int ram;
+
+    laptop(String b, String c, int r) {
+        brand = b;
+        color = c;
+        ram = r;
+    }
+
+    void display() {
+        System.out.println("brand=" + brand);
+        System.out.println("color=" + color);
+        System.out.println("ram=" + ram);
+        System.out.println("__________________________");
+    }
+
+    public static void main(String[] args) {
+        laptop l1 = new laptop("Dell", "silver", 16);
+        laptop l2 = new laptop("HP", "black", 12);
+        laptop l3 = new laptop("Lenovo", "grey", 8);
+
+        l1.display();
+        l2.display();
+        l3.display();
+    }
+}
