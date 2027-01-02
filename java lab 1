@@ -1,0 +1,86 @@
+// EXPERIMENT NO: 1
+// PROGRAM CODE: 1
+
+class book {
+
+    String name;
+
+    String author;
+
+    int price;
+
+    // Default constructor
+    book() {
+
+        name = "AMARAVATI KATHALU";
+
+        author = "Abhi";
+
+        price = 500;
+
+    }
+
+    // Parameterized constructor
+    book(String a, String b, int c) {
+
+        name = a;
+
+        author = b;
+
+        price = c;
+
+    }
+
+    // Overloaded constructor
+    book(String a, String b) {
+
+        name = a;
+
+        author = b;
+
+        price = 500;
+
+    }
+
+    // Display method
+    void display() {
+
+        System.out.println("Book name: " + name);
+
+        System.out.println("Book author: " + author);
+
+        System.out.println("Book price: " + price);
+
+    }
+
+}
+
+// Driver class
+public class lab1 {
+
+    public static void main(String[] args) {
+
+        // Default constructor
+        book b1 = new book();
+
+        // Parameterized constructor
+        book b2 = new book("The Great Gatsby", "Neil Gaiman", 300);
+
+        // Overloaded constructor
+        book b3 = new book("A Wrinkle in Time", "Madeleine L'Engle");
+
+        System.out.println("Book 1 Details:");
+
+        b1.display();
+
+        System.out.println("\nBook 2 Details:");
+
+        b2.display();
+
+        System.out.println("\nBook 3 Details:");
+
+        b3.display();
+
+    }
+
+}
